@@ -65,6 +65,7 @@ agents/set-response-team/
     routing.json             Base/table IDs, field names, teams, category → team map
 tests/                       Unit tests for airtable_tool.py (no network)
 evals/                       Routing eval: test cases + run_eval.py
+architecture.md              How it works: components, hourly run, security, change workflow
 concept.md                   What we build
 practice.md                  How we build (workflow, git rules)
 ```
