@@ -1,0 +1,19 @@
+{
+  "base_id": "appTHdjRAiYMLB4Ik",
+  "table_id": "tbluaxlKEujVf0cYo",
+  "fields": {
+    "request_id": "RequestID",
+    "category": "Category",
+    "subcategory": "Subcategory",
+    "description": "Description",
+    "status": "Status",
+    "team": "Responsible Team",
+    "reason": "Team Reason"
+  },
+  "teams": ["admin", "finance", "tech", "manager"],
+  "category_team": {
+    "Billing": "finance",
+    "Technical support": "tech",
+    "Account": "admin"
+  }
+}

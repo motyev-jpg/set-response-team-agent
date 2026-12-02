@@ -1,0 +1,4 @@
+# The vault container only. The Airtable token is added with
+# `ant beta:vaults:credentials create` from your own terminal (see README), never in a file.
+type: vault
+display_name: set-response-team
