@@ -16,9 +16,8 @@ It also writes a short reason into **Team Reason**. A team that is already set, 
 ## Status
 
 - **Done:** the Airtable columns `Responsible Team` and `Team Reason` exist, and the agent, skill, tests and eval are in this repo. The unit tests pass.
-- **Not done yet:**
-  - The agent is not deployed to the Claude Platform yet. Follow "Deploy to the Claude Platform" below.
-  - The routing eval has not been run yet.
+- **Routing eval:** Claude Haiku 5.5 scored 20/20 on two runs in a row.
+- **Not done yet:** the agent is not deployed to the Claude Platform yet. Follow "Deploy to the Claude Platform" below.
 
 ## How it works
 
