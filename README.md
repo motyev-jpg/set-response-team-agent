@@ -15,9 +15,24 @@ It also writes a short reason into **Team Reason**. A team that is already set, 
 
 ## Status
 
-- **Done:** the Airtable columns `Responsible Team` and `Team Reason` exist, and the agent, skill, tests and eval are in this repo. The unit tests pass.
+- **Deployed** on the Claude Platform with Claude Haiku 5.5. The IDs of the agent, environment, vault, skill and hourly deployment are in `claude-lock.json`.
+- **First run:** a manual run set the right team on all 18 existing requests, and changed no other field.
 - **Routing eval:** Claude Haiku 5.5 scored 20/20 on two runs in a row.
-- **Not done yet:** the agent is not deployed to the Claude Platform yet. Follow "Deploy to the Claude Platform" below.
+- **Hourly schedule:** start or stop it with the commands below. Each run appears under **Agents → Sessions** in the Console.
+
+  First read the deployment ID from the lock file. This works in Git Bash, which has no `jq`:
+
+  ```bash
+  DEPLOYMENT_ID=$(python -c "import json;print(json.load(open('claude-lock.json'))['resources']['./agents/set-response-team/deployment-hourly.yaml']['id'])")
+  ```
+
+  Then use the command you need:
+
+  ```bash
+  ant beta:deployments unpause --deployment-id "$DEPLOYMENT_ID"   # start hourly runs
+  ant beta:deployments pause --deployment-id "$DEPLOYMENT_ID"     # stop hourly runs
+  ant beta:deployment-runs list --deployment-id "$DEPLOYMENT_ID" --has-error   # failed runs
+  ```
 
 ## How it works
 
@@ -68,7 +83,12 @@ Create a **Personal Access Token** at airtable.com/create/tokens:
 
 You need an Anthropic Console account (platform.claude.com) and the `ant` CLI:
 - **macOS:** `brew install anthropics/tap/ant`
-- **Linux, WSL or Git Bash:** download from github.com/anthropics/anthropic-cli/releases
+- **Linux or WSL:** download from github.com/anthropics/anthropic-cli/releases
+- **Windows (Git Bash):**
+  1. From the same releases page, open **Assets** and download the `windows` `amd64` zip.
+  2. Create the folder `~/bin` with `mkdir -p ~/bin`, and put `ant.exe` in it.
+  3. Open a new Git Bash window and run `ant --version`.
+  4. If `git commit` asks who you are, set it once with `git config --global user.name` and `git config --global user.email`.
 
 Then sign in:
 
