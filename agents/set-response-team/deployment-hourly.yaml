@@ -1,7 +1,7 @@
 # Runs the agent at the start of every hour. Runs can start up to ~9 minutes late (platform jitter).
 agent: ./agent.md
 environment_id: ./environment.yaml
-vault_ids: [YOUR_VAULT_ID]   # replace with the vlt_... ID after the first `ant apply` (see README)
+vault_ids: [vlt_011ChdbFThQFyevW7YKEBGhB]   # replace with the vlt_... ID after the first `ant apply` (see README)
 schedule: {type: cron, expression: "0 * * * *", timezone: Asia/Jerusalem}
 initial_events:
   - type: user.message

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "origin": {
+    "base_url": "https://api.anthropic.com",
+    "organization_id": "5c5ce456-b5ff-4aa9-89eb-15bc6bbbd219",
+    "workspace_id": "wrkspc_01DjRhu24HnpFWVTkKrisdBp"
+  },
+  "resources": {
+    "./agents/set-response-team/agent.md": {
+      "kind": "agent",
+      "id": "agent_01RDW2JdrifEH6ZxfZAq2mCM",
+      "version": "1",
+      "hash": "178afc1e0f12c5835505c45a259820d5",
+      "remote_hash": "a2b395c458de4f81adfdfacdba75b6ef",
+      "stamp": "1"
+    },
+    "./agents/set-response-team/deployment-hourly.yaml": {
+      "kind": "deployment",
+      "id": "depl_01YFjtDWmMqSEAkpfsrG7eiN",
+      "hash": "73a9fdc4f288939cdeb4212ca775f14a",
+      "remote_hash": "73a9fdc4f288939cdeb4212ca775f14a",
+      "stamp": "2026-12-02T21:43:35.573905Z"
+    },
+    "./agents/set-response-team/environment.yaml": {
+      "kind": "environment",
+      "id": "env_01XV8xXjBUoBApV2B4gNTeGg",
+      "hash": "48c3ccfee1467193467b04db1606268f",
+      "remote_hash": "046d25c09c48a2e72195923fea80ec83",
+      "stamp": "2026-12-02T21:14:51.880717Z"
+    },
+    "./agents/set-response-team/skills/set-response-team": {
+      "kind": "skill",
+      "id": "skill_01KMUXUWngBcKW7AjeqerVsE",
+      "version": "skver_01VkPy1tnCQnJRQsVSMK9Zm6",
+      "hash": "d22e23dcd7f11523947910462589bb0c",
+      "stamp": "skver_01VkPy1tnCQnJRQsVSMK9Zm6"
+    },
+    "./agents/set-response-team/vault.yaml": {
+      "kind": "vault",
+      "id": "vlt_011ChdbFThQFyevW7YKEBGhB",
+      "hash": "9d6e03153c39108795539442cd95f2d2",
+      "remote_hash": "9d6e03153c39108795539442cd95f2d2",
+      "stamp": "2026-12-02T21:14:52.143062Z"
+    }
+  }
+}
