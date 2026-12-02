@@ -76,7 +76,7 @@ Then sign in:
 ant auth login
 ```
 
-Run every command below from the repo root.
+Run every command below from the repo root. On Windows, use the PowerShell version of these steps: [docs/deploy-powershell.md](docs/deploy-powershell.md).
 
 **1. Create the agent, environment and vault**
 
