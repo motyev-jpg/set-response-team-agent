@@ -2,7 +2,7 @@
 name: set-response-team
 description: Hourly agent that sets the responsible team (admin, finance, tech or manager) on new customer service requests in Airtable.
 model:
-  id: claude-sonnet-5-5
+  id: claude-haiku-5-5
   effort: low
 tools:
   - type: agent_toolset_20260401

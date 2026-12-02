@@ -25,7 +25,7 @@ It also writes a short reason into **Team Reason**. A team that is already set, 
 ```
 Claude Platform (Managed Agents)
   scheduled deployment, every hour (cron 0 * * * *)
-      └─ session: agent "set-response-team" (Claude Sonnet 5.5, low effort)
+      └─ session: agent "set-response-team" (Claude Haiku 5.5, low effort)
             ├─ skill set-response-team → airtable_tool.py list-unassigned
             ├─ decides the team (category rule, or description for General)
             └─ airtable_tool.py set <record> <team> "<reason>"
@@ -178,7 +178,7 @@ python evals/run_eval.py
 To compare a single model:
 
 ```bash
-python evals/run_eval.py claude-haiku-5-5
+python evals/run_eval.py claude-sonnet-5-5
 ```
 
 To change the model, edit `model:` in `agent.md`, run the eval, then re-apply:
@@ -196,5 +196,5 @@ ant apply --yes agents/set-response-team/deployment-hourly.yaml
 ## Cost
 
 - **Runs with nothing new:** one short session, a fraction of a cent.
-- **Runs with new requests:** about $0.02–0.06 for a handful of requests on Sonnet 5.5, plus Managed Agents session runtime.
-- **Cheaper option:** Haiku 5.5 is about 20× cheaper, if it passes the eval.
+- **Runs with new requests:** well under $0.01 for a handful of requests on Haiku 5.5, plus Managed Agents session runtime.
+- **Model choice:** Haiku 5.5 scored 20/20 on the eval and is about 20× cheaper than Sonnet 5.5. To switch, change `model:` in `agent.md` and re-run the eval.

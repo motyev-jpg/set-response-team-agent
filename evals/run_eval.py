@@ -2,8 +2,8 @@
 
 Usage:
   pip install -r requirements-dev.txt
-  python evals/run_eval.py                       # claude-sonnet-5-5 and claude-haiku-5-5
-  python evals/run_eval.py claude-haiku-5-5      # one model
+  python evals/run_eval.py                       # claude-haiku-5-5 (the agent's model)
+  python evals/run_eval.py claude-sonnet-5-5     # compare another model
 
 Needs Anthropic credentials (ANTHROPIC_API_KEY or `ant auth login`). Each model costs a few cents.
 Instead of running the Airtable commands, the model gets the same JSON that `list-unassigned`
@@ -20,7 +20,7 @@ AGENT_MD = ROOT / "agents" / "set-response-team" / "agent.md"
 ROUTING = json.loads((ROOT / "agents" / "set-response-team" / "skills" / "set-response-team"
                       / "routing.json").read_text("utf-8"))
 CASES = json.loads((ROOT / "evals" / "routing_cases.json").read_text("utf-8"))["cases"]
-DEFAULT_MODELS = ["claude-sonnet-5-5", "claude-haiku-5-5"]
+DEFAULT_MODELS = ["claude-haiku-5-5"]
 
 SCHEMA = {
     "type": "object",

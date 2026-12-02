@@ -38,7 +38,7 @@ Customer service requests are stored in Airtable (base `appTHdjRAiYMLB4Ik`, tabl
 ## Platform
 
 - **Where it runs:** Claude Managed Agents on the Claude Platform, as a scheduled deployment (cron `0 * * * *`).
-- **Model:** Claude Sonnet 5.5 at low effort. Claude Haiku 5.5 is the cheaper option if it scores as well on the eval.
+- **Model:** Claude Haiku 5.5 at low effort. It scored 20/20 on the routing eval and costs about 20× less than Sonnet 5.5.
 - **Airtable access:**
   - The agent reaches Airtable only through `airtable_tool.py`, which can list unassigned requests and set the two team fields, nothing else.
   - The sandbox can reach only `api.airtable.com`.
