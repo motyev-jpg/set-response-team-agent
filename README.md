@@ -1,8 +1,8 @@
 # set-response-team agent
 
-An hourly AI agent that sets the **responsible team** on customer service requests in Airtable. It works with the [customer-service-request](https://github.com/motyev-jpg/customer-service-request) dashboard, which stores requests in the Airtable `Requests` table.
+An AI agent that runs every hour during work hours and sets the **responsible team** on customer service requests in Airtable. It works with the [customer-service-request](https://github.com/motyev-jpg/customer-service-request) dashboard, which stores requests in the Airtable `Requests` table.
 
-Every hour the agent finds requests whose **Responsible Team** is empty and sets one of these teams:
+Sunday to Friday, every hour from 07:00 to 19:00 Israel time, the agent finds requests whose **Responsible Team** is empty and sets one of these teams:
 
 | Team | Gets |
 |---|---|
@@ -18,7 +18,7 @@ It also writes a short reason into **Team Reason**. A team that is already set, 
 - **Deployed** on the Claude Platform with Claude Haiku 5.5. The IDs of the agent, environment, vault, skill and hourly deployment are in `claude-lock.json`.
 - **First run:** a manual run set the right team on all 18 existing requests, and changed no other field.
 - **Routing eval:** Claude Haiku 5.5 scored 20/20 on two runs in a row.
-- **Hourly schedule:** start or stop it with the commands below. Each run appears under **Agents → Sessions** in the Console.
+- **Schedule:** Sunday to Friday, every hour from 07:00 to 19:00 Israel time (cron `0 7-19 * * 0-5`, timezone `Asia/Jerusalem`). No runs on Saturday; Sunday 07:00 picks up anything that came in since Friday evening. Start or stop it with the commands below. Each run appears under **Agents → Sessions** in the Console.
 
   First read the deployment ID from the lock file. This works in Git Bash, which has no `jq`:
 
@@ -29,8 +29,8 @@ It also writes a short reason into **Team Reason**. A team that is already set, 
   Then use the command you need:
 
   ```bash
-  ant beta:deployments unpause --deployment-id "$DEPLOYMENT_ID"   # start hourly runs
-  ant beta:deployments pause --deployment-id "$DEPLOYMENT_ID"     # stop hourly runs
+  ant beta:deployments unpause --deployment-id "$DEPLOYMENT_ID"   # start scheduled runs
+  ant beta:deployments pause --deployment-id "$DEPLOYMENT_ID"     # stop scheduled runs
   ant beta:deployment-runs list --deployment-id "$DEPLOYMENT_ID" --has-error   # failed runs
   ```
 
@@ -38,7 +38,7 @@ It also writes a short reason into **Team Reason**. A team that is already set, 
 
 ```
 Claude Platform (Managed Agents)
-  scheduled deployment, every hour (cron 0 * * * *)
+  scheduled deployment, Sun-Fri hourly 07:00-19:00 IL (cron 0 7-19 * * 0-5)
       └─ session: agent "set-response-team" (Claude Haiku 5.5, low effort)
             ├─ skill set-response-team → airtable_tool.py list-unassigned
             ├─ decides the team (category rule, or description for General)
@@ -58,7 +58,7 @@ agents/set-response-team/
   agent.md                   Agent config (model, tools, skill) + system prompt with the routing rules
   environment.yaml           Cloud sandbox, network limited to api.airtable.com
   vault.yaml                 Vault container for the Airtable token (no secret in the file)
-  deployment-hourly.yaml     Hourly schedule
+  deployment-hourly.yaml     Schedule: Sun-Fri, hourly 07:00-19:00 Israel time
   skills/set-response-team/
     SKILL.md                 How the agent uses the tool
     airtable_tool.py         Airtable helper (standard library only)

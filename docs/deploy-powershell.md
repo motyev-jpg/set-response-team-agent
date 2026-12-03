@@ -191,7 +191,7 @@ When the manual run looks right:
 ant beta:deployments unpause --deployment-id $DEPLOYMENT_ID
 ```
 
-It now runs at the start of every hour, sometimes up to about 9 minutes late.
+It now runs Sunday to Friday, every hour from 07:00 to 19:00 Israel time, sometimes up to about 9 minutes late.
 
 ## 6. Save the IDs in git
 
@@ -227,7 +227,7 @@ $DEPLOYMENT_ID = (Get-Content claude-lock.json -Raw | ConvertFrom-Json).resource
 
 Then use the command you need:
 
-- **Stop the hourly runs:**
+- **Stop the scheduled runs:**
 
   ```powershell
   ant beta:deployments pause --deployment-id $DEPLOYMENT_ID

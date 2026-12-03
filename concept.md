@@ -17,7 +17,7 @@ Customer service requests are stored in Airtable (base `appTHdjRAiYMLB4Ik`, tabl
 
 ## Rules
 
-- **When it runs:** every hour.
+- **When it runs:** Sunday to Friday, every hour from 07:00 to 19:00 Israel time (13 runs a day). No runs on Saturday. The first run of the day picks up requests that arrived overnight.
 - **What it handles:** every request whose `Responsible Team` is empty, whatever its status.
 - **Category decides:** Billing → `finance`, Technical support → `tech`, Account → `admin`.
 - **General requests** (Complaint, Suggestion, Other) are decided from the description:
@@ -37,7 +37,7 @@ Customer service requests are stored in Airtable (base `appTHdjRAiYMLB4Ik`, tabl
 
 ## Platform
 
-- **Where it runs:** Claude Managed Agents on the Claude Platform, as a scheduled deployment (cron `0 * * * *`).
+- **Where it runs:** Claude Managed Agents on the Claude Platform, as a scheduled deployment (cron `0 7-19 * * 0-5`, timezone `Asia/Jerusalem`).
 - **Model:** Claude Haiku 5.5 at low effort. It scored 20/20 on the routing eval and costs about 20× less than Sonnet 5.5.
 - **Airtable access:**
   - The agent reaches Airtable only through `airtable_tool.py`, which can list unassigned requests and set the two team fields, nothing else.

@@ -4,13 +4,13 @@ This document describes how the agent works: its parts, what happens in an hourl
 
 ## 1. Overview
 
-Customers open service requests in the [customer-service-request](https://github.com/motyev-jpg/customer-service-request) dashboard, which stores them in Airtable. Every hour, an AI agent on the Claude Platform finds the requests that have no responsible team yet. It reads each one, chooses `admin`, `finance`, `tech` or `manager`, and writes the team and a short reason back to Airtable.
+Customers open service requests in the [customer-service-request](https://github.com/motyev-jpg/customer-service-request) dashboard, which stores them in Airtable. Every hour during work hours (Sunday to Friday, 07:00 to 19:00 Israel time), an AI agent on the Claude Platform finds the requests that have no responsible team yet. It reads each one, chooses `admin`, `finance`, `tech` or `manager`, and writes the team and a short reason back to Airtable.
 
 ```mermaid
 flowchart LR
     C[Customer] -->|opens request| D[Dashboard<br/>customer-service-request]
     D -->|create record| A[(Airtable<br/>Service Requests / Requests)]
-    S[Scheduled deployment<br/>cron 0 * * * *] -->|every hour| G[Agent session<br/>Claude Haiku 5.5]
+    S[Scheduled deployment<br/>cron 0 7-19 * * 0-5] -->|Sun-Fri, hourly 07-19| G[Agent session<br/>Claude Haiku 5.5]
     G -->|list-unassigned / set| T[airtable_tool.py<br/>in cloud sandbox]
     T -->|HTTPS, token added at egress| A
     ST[Service staff] -->|work by team| A
@@ -28,7 +28,7 @@ flowchart LR
 
 **Scheduled deployment `deployment-hourly`**
 - **Where:** Claude Platform (Managed Agents).
-- **Role:** starts a new agent session at the start of every hour, timezone `Asia/Jerusalem`. A run can start up to about 9 minutes late.
+- **Role:** starts a new agent session at the start of every hour from 07:00 to 19:00, Sunday to Friday (cron `0 7-19 * * 0-5`, timezone `Asia/Jerusalem`, which follows Israel summer and winter time). That is 13 runs a day and none on Saturday. A run can start up to about 9 minutes late.
 
 **Agent `set-response-team`**
 - **Where:** Claude Platform. It runs on Claude Haiku 5.5 at low effort.
@@ -182,12 +182,12 @@ flowchart LR
 ## 8. Operations
 
 - **Watch runs:** Console → **Agents → set-response-team → Sessions**. Each hourly run is one session with the agent's summary.
-- **Start or stop hourly runs:** `ant beta:deployments unpause` or `pause` with `--deployment-id`. A manual run still works while the deployment is paused.
+- **Start or stop scheduled runs:** `ant beta:deployments unpause` or `pause` with `--deployment-id`. A manual run still works while the deployment is paused.
 - **Failed runs:** `ant beta:deployment-runs list --deployment-id <id> --has-error`.
   - **Session not created:** for example, a missing vault. The run record has an `error` and the deployment pauses itself until the cause is fixed.
   - **Airtable error during a run:** for example, a revoked token. It shows up in the session as `{"error": "Airtable error 401 ..."}`. Nothing is written, and the next hour tries again.
-- **Missed hours:** if the deployment is paused, the missed hours are not made up later. Because the agent always picks up every request with an empty team, the next run catches up on its own.
+- **Off hours and missed hours:** requests that arrive at night or on Saturday wait for the next run (07:00, or Sunday 07:00). If the deployment is paused, the missed runs are not made up later. Because the agent always picks up every request with an empty team, the next run catches up on its own.
 - **Cost:**
-  - An empty hour is a fraction of a cent.
-  - An hour with new requests is still well under $0.01 on Haiku 5.5.
+  - An empty run is a fraction of a cent.
+  - A run with new requests is still well under $0.01 on Haiku 5.5.
   - Managed Agents session runtime is billed on top.

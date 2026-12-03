@@ -1,8 +1,9 @@
-# Runs the agent at the start of every hour. Runs can start up to ~9 minutes late (platform jitter).
+# Work hours: Sunday-Friday, every hour 07:00-19:00 Israel time (Asia/Jerusalem follows IST/IDT).
+# Runs can start up to ~9 minutes late (platform jitter).
 agent: ./agent.md
 environment_id: ./environment.yaml
 vault_ids: [vlt_011ChdbFThQFyevW7YKEBGhB]   # the set-response-team vault (holds AIRTABLE_TOKEN)
-schedule: {type: cron, expression: "0 * * * *", timezone: Asia/Jerusalem}
+schedule: {type: cron, expression: "0 7-19 * * 0-5", timezone: Asia/Jerusalem}
 initial_events:
   - type: user.message
     content:
